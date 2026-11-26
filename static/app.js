@@ -1030,8 +1030,10 @@
       ev.stopPropagation();
       if (wrap.classList.contains("open")) { close(); } else { open(); }
     });
+    // The picker sits inside the inbox row, and the row opens the bookmark.
+    // Without this, choosing a category files it and then navigates away.
+    pop.addEventListener("click", function (ev) { ev.stopPropagation(); });
     input.addEventListener("input", function () { cursor = 0; paint(); });
-    input.addEventListener("click", function (ev) { ev.stopPropagation(); });
     input.addEventListener("keydown", function (ev) {
       if (ev.key === "ArrowDown") { cursor = Math.min(cursor + 1, shown.length - 1); paint(); ev.preventDefault(); }
       else if (ev.key === "ArrowUp") { cursor = Math.max(cursor - 1, 0); paint(); ev.preventDefault(); }
